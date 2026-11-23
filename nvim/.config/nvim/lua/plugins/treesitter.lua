@@ -36,6 +36,7 @@ local language_list = {
     'just',
     'go',
 }
+
 require('nvim-treesitter').setup({})
 require('nvim-treesitter').install(language_list)
 
@@ -44,7 +45,7 @@ require('treesitter-context').setup({
 })
 
 vim.api.nvim_create_autocmd('FileType', {
-    pattern = language_list,
+    pattern = require('nvim-treesitter').get_installed(),
     callback = function()
         vim.treesitter.start()
     end,

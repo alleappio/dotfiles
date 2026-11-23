@@ -6,21 +6,20 @@ vim.keymap.set('n', '<C-l>', vim.cmd.bnext, { desc = 'Tab: next buffer' })
 vim.keymap.set('n', '<C-c>', vim.cmd.bd, { desc = 'Tab: kill buffer' })
 
 vim.keymap.set('n', '<leader>tn', vim.cmd.tabnew, { desc = 'Tab: new tab' })
+vim.keymap.set('n', '<leader>tc', vim.cmd.tabclose, { desc = 'Tab: new tab' })
 vim.keymap.set('n', '<leader>tN', function()
     vim.cmd.tabnew()
     telescope_find_files()
 end, { desc = 'Tab: new tab with telescope' })
 
 -- Copilot
-vim.keymap.set({ 'n', 'v' }, '<leader>cc', '<cmd>CodeCompanionChat Toggle<CR>', { desc = 'Open copilot chat' })
-vim.keymap.set('n', '<leader>ce', '<cmd>Copilot enable<CR>', { desc = 'Enable copilot suggestions' })
-vim.keymap.set('n', '<leader>cd', '<cmd>Copilot disable<CR>', { desc = 'Disable copilot suggestions' })
-vim.keymap.set('i', '<C-j>', 'copilot#Accept("\\<CR>")', { expr = true, replace_keycodes = false, desc = 'Accept Copilot suggestion' })
+vim.keymap.set('n', '<leader>cs', '<cmd>Copilot suggestion toggle_auto_trigger<CR>', { desc = 'Disable copilot suggestions' })
+vim.keymap.set('n', '<leader>cp', '<cmd>Copilot panel toggle<CR>', { desc = 'Disable copilot suggestions' })
 
 -- File explorer
 vim.keymap.set('n', '<leader>e', function(...)
-    miniFilesToggle(...)
-end, { desc = 'open mini file' })
+    toggleFyler()
+end, { desc = 'open fyler' })
 
 -- Telescope stuff
 vim.keymap.set('n', '<leader>ff', telescope_find_files, { desc = 'Telescope: Find file' })
@@ -34,7 +33,7 @@ vim.keymap.set('n', '<leader>fh', '<cmd>Telescope help_tags<CR>', { desc = 'Tele
 -- git stuff
 vim.keymap.set('n', '<leader>g+', '<cmd>Gitsigns stage_hunk<cr>', { desc = 'Git: stage current hunk' })
 vim.keymap.set('n', '<leader>g-', '<cmd>Gitsigns undo_stage_hunk<cr>', { desc = 'Git: unstage current hunk' })
-vim.keymap.set('n', '<leader>gg', ToggleGit, { desc = 'Git: preview current hunk' })
+vim.keymap.set('n', '<leader>gg', toggleNeogit, { desc = 'Git: preview current hunk' })
 vim.keymap.set('n', '<leader>gp', '<cmd>Gitsigns preview_hunk<cr>', { desc = 'Git: preview current hunk' })
 vim.keymap.set('n', '<leader>gq', '<cmd>Gitsigns setqflist<cr>', { desc = 'Git: put hunks in quickfix list' })
 vim.keymap.set('n', '<leader>gr', '<cmd>Gitsigns reset_hunk<cr>', { desc = 'Git: reset current hunk' })

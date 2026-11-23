@@ -30,12 +30,6 @@ require('mini.move').setup({
     },
 })
 
-require('mini.files').setup({
-    mappings = {
-        go_in_plus = 'l',
-    },
-})
-
 require('mini.clue').setup({
     triggers = {
         { mode = { 'n', 'x' }, keys = '<Leader>' },
@@ -58,14 +52,3 @@ require('mini.hipatterns').setup({
         hex_color = require('mini.hipatterns').gen_highlighter.hex_color(),
     },
 })
-
-function miniFilesToggle(...)
-    local cwf = vim.api.nvim_buf_get_name(0)
-    if MiniFiles.close() == nil then
-        if cwf ~= '' and not cwf:match('^ministarter:') and vim.bo.buftype == '' then
-            MiniFiles.open(cwf)
-        else
-            MiniFiles.open(...)
-        end
-    end
-end

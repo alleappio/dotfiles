@@ -20,6 +20,7 @@ local languages = {
     'cmake',
     'zls',
     'gopls',
+    'hls',
 }
 
 vim.lsp.semantic_tokens.enable(false)

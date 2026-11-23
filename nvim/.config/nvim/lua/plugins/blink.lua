@@ -17,4 +17,8 @@ require('blink.cmp').setup({
     sources = {
         default = { 'lsp', 'snippets', 'path', 'buffer' },
     },
+
+    signature = {
+        enabled = true,
+    }
 })

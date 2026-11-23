@@ -1,0 +1,23 @@
+{
+  "str_print": {
+    "prefix": "str_print",
+    "body": "std::cout << \"${1}\" << std::endl;",
+    "description": "Debug print a string"
+  },
+  "dbg_print": {
+    "prefix": "dbg_print",
+    "body": "std::cout << \"${1}: \" << $1 << std::endl;",
+    "description": "Debug print a variable"
+  },
+  "print_map": {
+    "prefix": "print_map",
+    "body": [
+      "std::cout << \"${1:map} {\" << std::endl;",
+      "for (const auto& [key, value] : ${1:map}) {",
+      "    std::cout << \"  \" << key << \" => \" << value << std::endl;",
+      "}",
+      "std::cout << \"}\" << std::endl;"
+    ],
+    "description": "Pretty print an unordered_map"
+  }
+}

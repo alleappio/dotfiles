@@ -1,8 +1,16 @@
 vim.pack.add({
-    'https://github.com/github/copilot.vim',
+    'https://github.com/zbirenbaum/copilot.lua',
 })
 
-vim.g.copilot_no_tab_map = true
-vim.g.copilot_assume_mapped = true
-vim.g.copilot_tab_fallback = ''
-vim.g.copilot_enabled = false
+require('copilot').setup({
+    suggestion = {
+        enabled = true,
+        auto_trigger = false,
+        keymap = {
+            accept = '<M-y>',
+            next = '<M-]>',
+            prev = '<M-[>',
+            dismiss = '<C-]>',
+        },
+    },
+})
