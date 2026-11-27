@@ -1,6 +1,7 @@
 background_color     = "#14171d"
 foreground_color     = "#C5C9C7"
 background_alt_color = "#393B44"
+gray_color           = "#393B44"
 black_color          = "#14171d"
 red_color            = "#c4746e"
 green_color          = "#8a9a7b"

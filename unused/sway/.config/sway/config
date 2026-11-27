@@ -17,7 +17,7 @@ set $up k
 set $right l
 
 # Your preferred terminal emulator
-set $term foot ~/.config/tmux/home.sh
+set $term kitty ~/.config/tmux/home.sh
 
 # Your preferred application launcher
 set $menu ~/.config/rofi/scripts/launcher.sh
@@ -27,7 +27,7 @@ set $external_display_1 "Samsung Electric Company SAMSUNG Unknown"
 set $external_display_2 "LG Electronics M2062DP 0x01010101"
 
 # set $lock_screen swaylock -e -f -i $wallpaper_path -l --font $font --indicator-radius 150
-set $lock_screen gtklock -d
+set $lock_screen ~/.config/quickshell/lock.sh
 
 ### Output configuration
 # You can get the names of your outputs by running: swaymsg -t get_outputs

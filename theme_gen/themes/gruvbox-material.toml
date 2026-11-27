@@ -22,6 +22,6 @@ neovim_theme_opts = [
 ]
 neovim_theme_name = "gruvbox-material"
 neovim_hl_opts = []
-wallpaper_path = "/home/alle/dotfiles/wallpaper/gruvbox-material/background_gruvbox-material.jpeg"
+wallpaper_path = "/home/alle/dotfiles/wallpaper/gruvbox-material/wall_s.jpg"
 
 font = "Iosevka Nerd Font"

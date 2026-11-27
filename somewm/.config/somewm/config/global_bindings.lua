@@ -1,0 +1,428 @@
+local gears = require('gears')
+local awful = require('awful')
+local naughty = require('naughty')
+local menubar = require('menubar')
+local hotkeys_popup = require('awful.hotkeys_popup')
+local settings = require('config.settings')
+local mymainmenu = require('config.menu')
+
+local M = {}
+
+function M.setup()
+    local terminal = settings.terminal
+    local modkey = settings.modkey
+    -- Mouse bindings
+    awful.mouse.append_global_mousebindings({
+        awful.button({}, 3, function()
+            mymainmenu:toggle()
+        end),
+        awful.button({}, 4, awful.tag.viewprev),
+        awful.button({}, 5, awful.tag.viewnext),
+    })
+
+    -- Key bindings
+
+    -- somewm
+    awful.keyboard.append_global_keybindings({
+        awful.key({
+            modifiers = { modkey },
+            key = 's',
+            on_press = hotkeys_popup.show_help,
+            description = 'show help',
+            group = 'somewm',
+        }),
+        awful.key({
+            modifiers = { modkey },
+            key = 'n',
+            on_press = function()
+                mymainmenu:show()
+            end,
+            description = 'show main menu',
+            group = 'somewm',
+        }),
+        awful.key({
+            modifiers = { modkey, 'Shift' },
+            key = 'r',
+            on_press = awesome.restart,
+            description = 'reload somewm',
+            group = 'somewm',
+        }),
+        awful.key({
+            modifiers = { modkey, 'Shift' },
+            key = 'q',
+            on_press = awesome.quit,
+            description = 'quit somewm',
+            group = 'somewm',
+        }),
+        awful.key({
+            modifiers = { modkey, 'Control' },
+            key = 'l',
+            on_press = function()
+                awesome.lock()
+            end,
+            description = 'lock screen',
+            group = 'somewm',
+        }),
+        awful.key({
+            modifiers = { modkey, 'Shift' },
+            key = 'i',
+            on_press = function()
+                require('somewm.inspector').toggle()
+            end,
+            description = 'toggle the clay inspector',
+            group = 'somewm',
+        }),
+        awful.key({
+            modifiers = { modkey },
+            key = 'x',
+            on_press = function()
+                awful.prompt.run({
+                    prompt = 'Run Lua code: ',
+                    textbox = awful.screen.focused().mypromptbox.widget,
+                    exe_callback = function(s)
+                        return assert((loadstring or load)(s))()
+                    end,
+                    history_path = gears.filesystem.get_cache_dir() .. 'history_eval',
+                })
+            end,
+            description = 'lua execute prompt',
+            group = 'somewm',
+        }),
+        awful.key({
+            modifiers = { modkey, 'Shift' },
+            key = 'd',
+            on_press = function()
+                naughty.suspended = not naughty.suspended
+                naughty.notification({
+                    title = 'Notifications',
+                    text = naughty.suspended and 'Do Not Disturb' or 'Resumed',
+                    timeout = 2,
+                    ignore_suspend = true,
+                })
+            end,
+            description = 'toggle do-not-disturb',
+            group = 'somewm',
+        }),
+    })
+
+    -- launcher
+    awful.keyboard.append_global_keybindings({
+        awful.key({
+            modifiers = { modkey },
+            key = 'Return',
+            on_press = function()
+                awful.spawn(terminal)
+            end,
+            description = 'open a terminal',
+            group = 'launcher',
+        }),
+        awful.key({
+            modifiers = { modkey },
+            key = 'r',
+            on_press = function()
+                awful.screen.focused().mypromptbox:run()
+            end,
+            description = 'run prompt',
+            group = 'launcher',
+        }),
+        awful.key({
+            modifiers = { modkey },
+            key = 'd',
+            on_press = function()
+                menubar.show()
+            end,
+            description = 'show the menubar',
+            group = 'launcher',
+        }),
+    })
+
+    -- tag
+    awful.keyboard.append_global_keybindings({
+        awful.key({
+            modifiers = { modkey },
+            key = 'Left',
+            on_press = awful.tag.viewprev,
+            description = 'view previous',
+            group = 'tag',
+        }),
+        awful.key({
+            modifiers = { modkey },
+            key = 'Right',
+            on_press = awful.tag.viewnext,
+            description = 'view next',
+            group = 'tag',
+        }),
+        awful.key({
+            modifiers = { modkey },
+            key = 'Escape',
+            on_press = awful.tag.history.restore,
+            description = 'go back',
+            group = 'tag',
+        }),
+    })
+
+    -- client
+    awful.keyboard.append_global_keybindings({
+        awful.key({
+            modifiers = { modkey },
+            key = 'j',
+            on_press = function()
+                awful.client.focus.byidx(1)
+            end,
+            description = 'focus next by index',
+            group = 'client',
+        }),
+        awful.key({
+            modifiers = { modkey },
+            key = 'k',
+            on_press = function()
+                awful.client.focus.byidx(-1)
+            end,
+            description = 'focus previous by index',
+            group = 'client',
+        }),
+        awful.key({
+            modifiers = { modkey },
+            key = 'Tab',
+            on_press = function()
+                awful.client.focus.history.previous()
+                if client.focus then
+                    client.focus:raise()
+                end
+            end,
+            description = 'go back',
+            group = 'client',
+        }),
+        awful.key({
+            modifiers = { modkey },
+            key = 'u',
+            on_press = awful.client.urgent.jumpto,
+            description = 'jump to urgent client',
+            group = 'client',
+        }),
+        awful.key({
+            modifiers = { modkey, 'Shift' },
+            key = 'j',
+            on_press = function()
+                awful.client.swap.byidx(1)
+            end,
+            description = 'swap with next client by index',
+            group = 'client',
+        }),
+        awful.key({
+            modifiers = { modkey, 'Shift' },
+            key = 'k',
+            on_press = function()
+                awful.client.swap.byidx(-1)
+            end,
+            description = 'swap with previous client by index',
+            group = 'client',
+        }),
+        awful.key({
+            modifiers = { modkey, 'Control' },
+            key = 'n',
+            on_press = function()
+                local c = awful.client.restore()
+                if c then
+                    c:activate({ raise = true, context = 'key.unminimize' })
+                end
+            end,
+            description = 'restore minimized',
+            group = 'client',
+        }),
+    })
+
+    -- screen
+    awful.keyboard.append_global_keybindings({
+        awful.key({
+            modifiers = { modkey },
+            key = 'l',
+            on_press = function()
+                awful.screen.focus_relative(1)
+            end,
+            description = 'focus the next screen',
+            group = 'screen',
+        }),
+        awful.key({
+            modifiers = { modkey },
+            key = 'h',
+            on_press = function()
+                awful.screen.focus_relative(-1)
+            end,
+            description = 'focus the previous screen',
+            group = 'screen',
+        }),
+    })
+
+    -- audio (requires wpctl from wireplumber)
+    awful.keyboard.append_global_keybindings({
+        awful.key({
+            modifiers = {},
+            key = 'XF86AudioRaiseVolume',
+            on_press = function()
+                awful.spawn('wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+')
+            end,
+            description = 'raise volume',
+            group = 'audio',
+        }),
+        awful.key({
+            modifiers = {},
+            key = 'XF86AudioLowerVolume',
+            on_press = function()
+                awful.spawn('wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-')
+            end,
+            description = 'lower volume',
+            group = 'audio',
+        }),
+        awful.key({
+            modifiers = {},
+            key = 'XF86AudioMute',
+            on_press = function()
+                awful.spawn('wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle')
+            end,
+            description = 'mute output',
+            group = 'audio',
+        }),
+        awful.key({
+            modifiers = {},
+            key = 'XF86AudioMicMute',
+            on_press = function()
+                awful.spawn('wpctl set-mute @DEFAULT_SOURCE@ toggle')
+            end,
+            description = 'mute microphone',
+            group = 'audio',
+        }),
+    })
+
+    -- brightness (requires brightnessctl)
+    awful.keyboard.append_global_keybindings({
+        awful.key({
+            modifiers = {},
+            key = 'XF86MonBrightnessUp',
+            on_press = function()
+                awful.spawn('brightnessctl set 5%+')
+            end,
+            description = 'raise brightness',
+            group = 'brightness',
+        }),
+        awful.key({
+            modifiers = {},
+            key = 'XF86MonBrightnessDown',
+            on_press = function()
+                awful.spawn('brightnessctl set 5%-')
+            end,
+            description = 'lower brightness',
+            group = 'brightness',
+        }),
+    })
+
+    -- screenshot (requires grim, slurp)
+    awful.keyboard.append_global_keybindings({
+        awful.key({
+            modifiers = {modkey},
+            key = 'p',
+            on_press = function()
+                awful.spawn.with_shell('grim -g "$(slurp)" - | wl-copy')
+            end,
+            description = 'screenshot',
+            group = 'screenshot',
+        }),
+    })
+
+    -- layout
+    awful.keyboard.append_global_keybindings({
+        awful.key({
+            modifiers = { modkey },
+            key = 'space',
+            on_press = function()
+                awful.layout.inc(1)
+            end,
+            description = 'select next',
+            group = 'layout',
+        }),
+        awful.key({
+            modifiers = { modkey, 'Shift' },
+            key = 'space',
+            on_press = function()
+                awful.layout.inc(-1)
+            end,
+            description = 'select previous',
+            group = 'layout',
+        }),
+    })
+
+    awful.keyboard.append_global_keybindings({
+        awful.key({
+            modifiers = { modkey },
+            keygroup = 'numrow',
+            description = 'only view tag',
+            group = 'tag',
+            on_press = function(index)
+                local screen = awful.screen.focused()
+                local tag = screen.tags[index]
+                if tag then
+                    tag:view_only()
+                end
+            end,
+        }),
+        awful.key({
+            modifiers = { modkey, 'Control' },
+            keygroup = 'numrow',
+            description = 'toggle tag',
+            group = 'tag',
+            on_press = function(index)
+                local screen = awful.screen.focused()
+                local tag = screen.tags[index]
+                if tag then
+                    awful.tag.viewtoggle(tag)
+                end
+            end,
+        }),
+        awful.key({
+            modifiers = { modkey, 'Shift' },
+            keygroup = 'numrow',
+            description = 'move focused client to tag',
+            group = 'tag',
+            on_press = function(index)
+                if client.focus then
+                    local tag = client.focus.screen.tags[index]
+                    if tag then
+                        client.focus:move_to_tag(tag)
+                    end
+                end
+            end,
+        }),
+        awful.key({
+            modifiers = { modkey, 'Control', 'Shift' },
+            keygroup = 'numrow',
+            description = 'toggle focused client on tag',
+            group = 'tag',
+            on_press = function(index)
+                if client.focus then
+                    local tag = client.focus.screen.tags[index]
+                    if tag then
+                        client.focus:toggle_tag(tag)
+                    end
+                end
+            end,
+        }),
+    })
+
+    -- layout (numpad)
+    awful.keyboard.append_global_keybindings({
+        awful.key({
+            modifiers = { modkey },
+            keygroup = 'numpad',
+            description = 'select layout directly',
+            group = 'layout',
+            on_press = function(index)
+                local t = awful.screen.focused().selected_tag
+                if t then
+                    t.layout = t.layouts[index] or t.layout
+                end
+            end,
+        }),
+    })
+end
+
+return M

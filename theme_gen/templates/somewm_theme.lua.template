@@ -1,0 +1,23 @@
+local colors = {{
+    background = '{background_color}',
+    foreground = '{foreground_color}',
+    background_alt = '{background_alt_color}',
+    black = '{black_color}',
+    gray = '{gray_color}',
+    red = '{red_color}',
+    green = '{green_color}',
+    yellow = '{yellow_color}',
+    blue = '{blue_color}',
+    magenta = '{magenta_color}',
+    cyan = '{cyan_color}',
+    orange = '{orange_color}',
+    white = '{white_color}',
+}}
+
+colors.primary = colors.{primary_color_name}
+
+return {{
+    colors = colors,
+    font_family = '{font}',
+    wallpaper = '{wallpaper_path}',
+}}
