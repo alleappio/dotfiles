@@ -19,13 +19,15 @@ theme.font = theme_config.font_family .. ' 11'
 
 theme.bg_normal = colors.background
 theme.bg_focus = colors.primary
-theme.bg_urgent = colors.red
+theme.bg_ok = colors.green
 theme.bg_warning = colors.yellow
+theme.bg_urgent = colors.red
 theme.bg_minimize = colors.background_alt
 theme.bg_systray = theme.bg_normal
 
 theme.fg_normal = colors.foreground
 theme.fg_focus = colors.background
+theme.fg_ok = colors.background
 theme.fg_warning = colors.background
 theme.fg_urgent = colors.foreground
 theme.fg_minimize = colors.foreground

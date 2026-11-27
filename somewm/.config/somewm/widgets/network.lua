@@ -45,7 +45,7 @@ local function render(state)
     end
     if not state.wifi_enabled and not state.eth then t = 'off' end
 
-    icon.markup = string.format('<span foreground="%s" font="15"> %s </span>', state.wifi_enabled and fg or dim, i)
+    icon.markup = string.format('<span foreground="%s"> %s </span>', state.wifi_enabled and fg or dim, i)
     text.markup = string.format('<span foreground="%s">%s</span>', fg, gears.string.xml_escape(t))
 end
 

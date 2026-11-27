@@ -12,6 +12,7 @@ return function(s)
     local separator = require('widgets.separator')
     local network = require('widgets.network')
     local mysystray = require('widgets.systray')
+    local battery = require('widgets.battery')
 
     return awful.wibar({
         position = 'top',
@@ -30,11 +31,13 @@ return function(s)
             {
                 layout = wibox.layout.fixed.horizontal,
                 mycapslock,
+                mysystray,
                 network,
                 separator,
                 myaudio,
                 separator,
-                mysystray,
+                battery,
+                separator,
                 mytextclock,
                 separator,
                 s.mylayoutbox,

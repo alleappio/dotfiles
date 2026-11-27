@@ -9,6 +9,11 @@ local M = {}
 function M.setup()
     -- Keyboard layout / xkb options (somewm-side, no setxkbmap needed).
     awful.input.xkb_layout = 'it'
+    awful.input.tap_to_click = 1
+    awful.input.rules = {
+        { rule = { type = 'touchpad' }, properties = { natural_scrolling = 1, tap_to_click = 1 } },
+        { rule = { type = 'pointer' }, properties = { natural_scrolling = 0, accel_profile = 'flat' } },
+    }
 
     -- Per-monitor fractional scaling.
     output.connect_signal('added', function(o)
@@ -96,7 +101,7 @@ function M.setup()
                 },
             })
         else
-            awful.wallpaper({ screen = s, bg = beautiful.bg_normal or '#222222' })
+            awful.wallpaper({ screen = s, bg = beautiful.bg_normal })
         end
     end)
 end

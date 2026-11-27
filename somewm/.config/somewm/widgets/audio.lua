@@ -1,10 +1,31 @@
+-- widgets/audio.lua
 local awful = require('awful')
 local wibox = require('wibox')
 local gears = require('gears')
 local beautiful = require('beautiful')
 
+-- Encode a codepoint as UTF-8 (Lua 5.1 compatible)
+local function cp(n)
+    if n < 0x10000 then
+        return string.char(
+            0xE0 + math.floor(n / 0x1000),
+            0x80 + math.floor(n / 0x40) % 0x40,
+            0x80 + n % 0x40)
+    end
+    return string.char(
+        0xF0 + math.floor(n / 0x40000),
+        0x80 + math.floor(n / 0x1000) % 0x40,
+        0x80 + math.floor(n / 0x40) % 0x40,
+        0x80 + n % 0x40)
+end
+
+local ICON_HIGH = cp(0xF057E)  -- nf-md-volume_high
+local ICON_LOW = cp(0xF057F)   -- nf-md-volume_low
+local ICON_MUTED = cp(0xF075F) -- nf-md-volume_mute
+local ICON_ERROR = cp(0xF0581) -- nf-md-volume_off
+
 local speaker_icon = wibox.widget({
-    text = '',
+    text = ICON_ERROR,
     font = beautiful.font,
     widget = wibox.widget.textbox,
 })
@@ -29,7 +50,7 @@ local audio = wibox.widget({
 local tooltip_text = 'Reading output volume'
 
 local function display_error(message)
-    speaker_icon.text = ''
+    speaker_icon.text = ICON_ERROR
     volume_text.text = '--'
     tooltip_text = message
 end
@@ -49,11 +70,11 @@ local function update_volume()
 
         local muted = stdout:match('%[MUTED%]') ~= nil
         if muted then
-            speaker_icon.text = ''
+            speaker_icon.text = ICON_MUTED
         elseif volume < 0.5 then
-            speaker_icon.text = ''
+            speaker_icon.text = ICON_LOW
         else
-            speaker_icon.text = ''
+            speaker_icon.text = ICON_HIGH
         end
 
         local percentage = math.floor(volume * 100 + 0.5)
@@ -63,7 +84,6 @@ local function update_volume()
 end
 
 local function adjust_volume(amount)
-    -- local adjustment = amount > 0 and ('+%d%%'):format(amount) or ('%d%%'):format(amount)
     awful.spawn.easy_async_with_shell(('wpctl set-volume @DEFAULT_AUDIO_SINK@ %s'):format(amount), function(_, stderr, _, exit_code)
         if exit_code ~= 0 then
             display_error(('Unable to change output volume: %s'):format(stderr or 'wpctl failed'))
@@ -86,11 +106,11 @@ audio:add_button(awful.button({}, 1, function()
 end))
 
 audio:add_button(awful.button({}, 4, function()
-    adjust_volume("5%+")
+    adjust_volume('5%+')
 end))
 
 audio:add_button(awful.button({}, 5, function()
-    adjust_volume("5%-")
+    adjust_volume('5%-')
 end))
 
 gears.timer({
