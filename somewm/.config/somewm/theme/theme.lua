@@ -56,7 +56,7 @@ theme.notification_border_color = colors.primary
 theme.menu_submenu_icon = system_themes_path .. 'default/submenu.png'
 theme.menu_font = theme_config.font_family .. ' 14'
 theme.menu_height = dpi(15)
-theme.menu_width = dpi(200)
+theme.menu_width = dpi(300)
 -- theme.menu_border_width = dpi(1)
 -- theme.menu_border_color = colors.primary
 

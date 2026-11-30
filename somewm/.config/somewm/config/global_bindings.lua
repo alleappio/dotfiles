@@ -38,7 +38,7 @@ function M.setup()
                 mymainmenu:show()
             end,
             description = 'show main menu',
-            group = 'somewm',
+            group = 'menu',
         }),
         awful.key({
             modifiers = { modkey, 'Shift' },
@@ -50,9 +50,20 @@ function M.setup()
         awful.key({
             modifiers = { modkey, 'Shift' },
             key = 'q',
-            on_press = awesome.quit,
-            description = 'quit somewm',
-            group = 'somewm',
+            on_press = function()
+                mymainmenu.system_menu:show()
+            end,
+            description = 'show system menu',
+            group = 'menu',
+        }),
+        awful.key({
+            modifiers = { modkey, 'Shift' },
+            key = 'i',
+            on_press = function()
+                mymainmenu.player_menu:show()
+            end,
+            description = 'show player menu',
+            group = 'menu',
         }),
         awful.key({
             modifiers = { modkey, 'Control' },
@@ -61,15 +72,6 @@ function M.setup()
                 awesome.lock()
             end,
             description = 'lock screen',
-            group = 'somewm',
-        }),
-        awful.key({
-            modifiers = { modkey, 'Shift' },
-            key = 'i',
-            on_press = function()
-                require('somewm.inspector').toggle()
-            end,
-            description = 'toggle the clay inspector',
             group = 'somewm',
         }),
         awful.key({

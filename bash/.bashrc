@@ -25,3 +25,6 @@ fi
 unset rc
 
 [ -f "/home/alle/.ghcup/env" ] && . "/home/alle/.ghcup/env" # ghcup-env
+
+# Added by Antigravity CLI installer
+export PATH="/home/alle/.local/bin:$PATH"
