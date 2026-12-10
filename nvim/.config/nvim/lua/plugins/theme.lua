@@ -1,12 +1,13 @@
 vim.pack.add({
     {
-        src="https://github.com/blazkowolf/gruber-darker.nvim",
-        name="gruber-darker"
+        src="http://github.com/sainnhe/gruvbox-material",
+        name="gruvbox-material"
     }
 })
 
-vim.api.nvim_set_hl(0, 'MiniStatuslineModeNormal', { link = 'MiniHipatternsHack' })
+vim.g.gruvbox_material_background = "hard"
+vim.g.gruvbox_material_foreground = "material"
 
-vim.cmd.colorscheme("gruber-darker")
+vim.cmd.colorscheme("gruvbox-material")
 
 

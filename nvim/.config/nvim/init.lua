@@ -1,9 +1,5 @@
 vim.g.mapleader = ' '
 
-vim.api.nvim_create_user_command('PackUpdate', function()
-    vim.pack.update()
-end, {})
-
 vim.api.nvim_create_user_command('PackClean', function()
     local unused_packages = vim.iter(vim.pack.get())
         :filter(function(x) return not x.active end)
@@ -17,5 +13,3 @@ require('plugins')
 require('vim-options')
 require('keybindings')
 require('terminal_emulator')
-require('quickfix_marks')
-require('just')

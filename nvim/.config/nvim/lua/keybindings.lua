@@ -1,16 +1,17 @@
 local terminal_emulator = require('terminal_emulator')
+local fzf = require('fzf-lua')
+
+vim.keymap.set('n', '<C-l>', vim.cmd.bnext, { desc = 'next buffer' })
+vim.keymap.set('n', '<C-h>', vim.cmd.bprevious, { desc = 'previous buffer' })
+vim.keymap.set('n', '<C-c>', vim.cmd.bd, { desc = 'kill buffer' })
 
 -- Tabline navigation and close
-vim.keymap.set('n', '<C-h>', vim.cmd.bprevious, { desc = 'Tabline: previous buffer' })
-vim.keymap.set('n', '<C-l>', vim.cmd.bnext, { desc = 'Tab: next buffer' })
-vim.keymap.set('n', '<C-c>', vim.cmd.bd, { desc = 'Tab: kill buffer' })
-
 vim.keymap.set('n', '<leader>tn', vim.cmd.tabnew, { desc = 'Tab: new tab' })
 vim.keymap.set('n', '<leader>tc', vim.cmd.tabclose, { desc = 'Tab: new tab' })
 vim.keymap.set('n', '<leader>tN', function()
     vim.cmd.tabnew()
-    telescope_find_files()
-end, { desc = 'Tab: new tab with telescope' })
+    fzf.files()
+end, { desc = 'Tab: new tab with fzf' })
 
 -- Copilot
 vim.keymap.set('n', '<leader>cs', '<cmd>Copilot suggestion toggle_auto_trigger<CR>', { desc = 'Disable copilot suggestions' })
@@ -21,14 +22,12 @@ vim.keymap.set('n', '<leader>e', function(...)
     toggleFyler()
 end, { desc = 'open fyler' })
 
--- Telescope stuff
-vim.keymap.set('n', '<leader>ff', telescope_find_files, { desc = 'Telescope: Find file' })
-vim.keymap.set('n', '<leader>fF', telescope_find_files_hidden, { desc = 'Telescope: Find file hidden' })
-vim.keymap.set('n', '<leader>fg', telescope_live_grep, { desc = 'Telescope: Live grep' })
-vim.keymap.set('n', '<leader>fG', telescope_live_grep_hidden, { desc = 'Telescope: Live grep hidden' })
-vim.keymap.set('n', '<leader>fk', telescope_keymaps, { desc = 'Telescope: Find keymaps' })
-vim.keymap.set('n', '<leader>fb', '<cmd>Telescope buffers<CR>', { desc = 'Telescope: Find buffers' })
-vim.keymap.set('n', '<leader>fh', '<cmd>Telescope help_tags<CR>', { desc = 'Telescope: Help tags' })
+-- Fzf stuff
+vim.keymap.set('n', '<leader>ff', fzf.files, { desc = 'Fzf: Find file' })
+vim.keymap.set('n', '<leader>fg', fzf.live_grep, { desc = 'Fzf: Live grep' })
+vim.keymap.set('n', '<leader>fk', fzf.keymaps, { desc = 'Fzf: Find keymaps' })
+vim.keymap.set('n', '<leader>fb', fzf.buffers, { desc = 'Fzf: Find buffers' })
+vim.keymap.set('n', '<leader>fh', fzf.helptags, { desc = 'Fzf: Help tags' })
 
 -- git stuff
 vim.keymap.set('n', '<leader>g+', '<cmd>Gitsigns stage_hunk<cr>', { desc = 'Git: stage current hunk' })
@@ -66,3 +65,15 @@ vim.keymap.set('n', '<leader>r', '<cmd>restart<cr>', { desc = 'Restart neovim' }
 
 -- whitespaces
 vim.keymap.set('n', '<leader>w', MiniTrailspace.trim, { desc = 'trail whitespaces' })
+
+-- others
+
+-- Clear search highlights on <Esc>
+vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+
+-- clear multicursor
+vim.keymap.set('n', '<esc><esc>', function()
+    local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, {desc = 'clear multicursors'})
+

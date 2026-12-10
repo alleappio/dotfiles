@@ -1,23 +1,23 @@
 local colors = {
-    background = '#181818',
-    foreground = '#e4e4e4',
-    background_alt = '#282828',
-    black = '#282828',
-    gray = '#282828',
-    red = '#f43841',
-    green = '#73d936',
-    yellow = '#ffdd33',
-    blue = '#96a6c8',
-    magenta = '#9e95c7',
-    cyan = '#95a99f',
-    orange = '#cc8c3c',
-    white = '#e4e4e4',
+    background = '#1d2021',
+    foreground = '#d4be98',
+    background_alt = '#3c3836',
+    black = '#3c3836',
+    gray = '#a89984',
+    red = '#ea6962',
+    green = '#a9b665',
+    yellow = '#d8a657',
+    blue = '#7daea3',
+    magenta = '#d3869b',
+    cyan = '#89b482',
+    orange = '#e78a43',
+    white = '#d4be98',
 }
 
-colors.primary = colors.blue
+colors.primary = colors.gray
 
 return {
     colors = colors,
     font_family = 'Iosevka Nerd Font',
-    wallpaper = '/home/alle/dotfiles/wallpaper/gruber/background_gruber.jpg',
+    wallpaper = '/home/alle/dotfiles/wallpaper/gruvbox-material/wall_s.jpg',
 }

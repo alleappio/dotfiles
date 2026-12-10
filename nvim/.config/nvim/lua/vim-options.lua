@@ -80,8 +80,6 @@ vim.o.completeopt = 'menuone,noinsert,fuzzy'
 -- show only 10 items in popup windows
 vim.o.pumheight = 10
 
--- Clear search highlights on <Esc>
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
 -- vim.api.nvim_set_hl(0, 'MiniTabLineCurrent', { link = 'MiniStatuslineModeNormal' })
 
@@ -90,7 +88,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
     desc = 'Highlight when yanking (copying) text',
     group = vim.api.nvim_create_augroup('highlight-yank', { clear = true }),
     callback = function()
-        vim.hl.on_yank({ higroup = 'Substitute', timeout = 200 })
+        vim.hl.hl_op({ timeout = 200 })
     end,
 })
 

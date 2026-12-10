@@ -14,7 +14,7 @@ local client_to_tag = {
     { tag = '4', id = 'social', class = { 'org.telegram.desktop', 'cinny' }, auto_focus = false },
     { tag = '5', id = 'gaming', class = { 'lutris', 'Minecraft*', 'org.polymc.PolyMC' }, auto_focus = false },
     { tag = '8', id = 'media', class = { 'Spotify' }, auto_focus = false },
-    { tag = '9', id = 'visualization', class = { 'rviz2', 'Plotjuggler' }, auto_focus = false },
+    { tag = '9', id = 'visualization', class = { 'rviz2', 'plotjuggler' }, auto_focus = false },
 }
 
 function M.setup()
