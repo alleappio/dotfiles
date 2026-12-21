@@ -73,21 +73,29 @@ PopupWindow {
                 year: new Date().getFullYear()
                 locale: Qt.locale("en_US")
 
-                delegate: Text {
+                delegate: Rectangle {
                     required property var model
-                    text: model.day
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                    opacity: model.month === grid.month ? 1.0 : 0.3
-                    color: {
-                        let today = new Date();
-                        if (model.date.getDate() === today.getDate() && model.date.getMonth() === today.getMonth() && model.date.getFullYear() === today.getFullYear())
-                            return Theme.primary;
-                        return Theme.foreground;
+
+                    readonly property bool isToday: {
+                        const today = new Date();
+                        return model.date.getDate() === today.getDate() && model.date.getMonth() === today.getMonth() && model.date.getFullYear() === today.getFullYear();
                     }
-                    font {
-                        family: Theme.fontFamily
-                        pixelSize: 14
+
+                    implicitWidth: 28
+                    implicitHeight: 28
+                    color: isToday ? Theme.primary : "transparent"
+                    opacity: model.month === grid.month ? 1.0 : 0.3
+
+                    Text {
+                        anchors.fill: parent
+                        text: model.day
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                        color: parent.isToday ? Theme.onPrimary : Theme.foreground
+                        font {
+                            family: Theme.fontFamily
+                            pixelSize: 14
+                        }
                     }
                 }
             }

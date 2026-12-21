@@ -6,11 +6,13 @@ import tomllib
 from pathlib import Path
 
 THEMES_GEN_DIR = Path(__file__).resolve().parent
-DEFAULT_MODULES = ("somewm","kitty","neovim","tmux",)
+DEFAULT_MODULES = ("somewm","kitty","neovim","tmux","quickshell","sway",)
 MODULE_TARGETS = {
     "kitty": (("kitty/theme.conf", "kitty/theme.conf"),),
     "neovim": (("neovim/theme.lua", "nvim/lua/plugins/theme.lua"),),
     "somewm": (("somewm/theme.lua", "somewm/theme/theme_config.lua"),),
+    "sway": (("sway/theme.conf", "sway/theme.conf"),),
+    "quickshell": (("quickshell/Theme.qml", "quickshell/Theme/Theme.qml"),),
     "tmux": (("tmux/colors.conf", "tmux/tmux-colors.conf"),),
 }
 # "alacritty": (("alacritty/theme.toml", "alacritty/theme.toml"),),

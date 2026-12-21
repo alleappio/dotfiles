@@ -9,6 +9,7 @@ local M = {}
 function M.setup()
     -- Keyboard layout / xkb options (somewm-side, no setxkbmap needed).
     awful.input.xkb_layout = 'it'
+        -- awful.input.xkb_layout = 'us'
     awful.input.tap_to_click = 1
     awful.input.rules = {
         { rule = { type = 'touchpad' }, properties = { natural_scrolling = 1, tap_to_click = 1 } },

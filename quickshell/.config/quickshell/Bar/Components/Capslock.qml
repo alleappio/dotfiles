@@ -7,8 +7,8 @@ Rectangle {
 
     color: Theme.background
 
-    implicitWidth: 24
-    implicitHeight: 24
+    implicitWidth: 15
+    implicitHeight: 15
 
     Text {
         id: icon

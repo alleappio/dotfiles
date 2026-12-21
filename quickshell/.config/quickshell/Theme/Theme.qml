@@ -20,5 +20,5 @@ QtObject {
     readonly property int textRenderType: Text.NativeRendering
     readonly property string fontFamily: 'Iosevka Nerd Font'
 
-    readonly property string wallpaperPath: "/home/alle/dotfiles/wallpaper/gruvbox-material/background_gruvbox-material.jpeg"
+    readonly property string wallpaperPath: "/home/alle/dotfiles/wallpaper/gruvbox-material/wall_s.jpg"
 }

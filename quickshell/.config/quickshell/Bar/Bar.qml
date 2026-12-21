@@ -8,6 +8,7 @@ import qs.Bar.Components
 import qs.Notification
 import qs.Theme
 import qs.QuickInfo
+import qs.Wmenu
 
 PanelWindow {
     id: barWindow
@@ -40,6 +41,11 @@ PanelWindow {
         parentWindow: barWindow
     }
 
+    Wmenu {
+        id: wmenu
+        anchorWindow: barWindow
+    }
+
     RowLayout {
 
         anchors.fill: parent
@@ -48,18 +54,38 @@ PanelWindow {
 
         RowLayout {
             spacing: 10
-            // Logo {}
-            // MangoWorkspaces {
-            //     monitorName: barWindow.screen.name
-            // }
             SwayWorkspaces{}
         }
-        // MangoCurrentLayout {
-        //     monitorName: barWindow.screen.name
-        // }
         Spacer {}
+        // RowLayout {
+        //     anchors.centerIn: parent
+        // }
+        // Spacer {}
         RowLayout {
-            anchors.centerIn: parent
+            spacing: 5
+            // SysTray {}
+            // Cpu {}
+            // Ram {}
+            // PowerProfile {}
+            // QuickInfoButton {
+            //     onInfoClicked: globalPos => {
+            //         if (quickInfo.visible) {
+            //             quickInfo.visible = false;
+            //         } else {
+            //             quickInfo.visible = true;
+            //         }
+            //     }
+            // }
+            Vpn {}
+            Capslock {}
+            Network {}
+            Separator{}
+            Volume {}
+            Separator{}
+            Brightness {}
+            Separator{}
+            Battery {}
+            Separator{}
             Clock {
                 onClockClicked: globalPos => {
                     if (globalCalendar.visible) {
@@ -69,30 +95,6 @@ PanelWindow {
                     }
                 }
             }
-        }
-        Spacer {}
-        RowLayout {
-            spacing: 20
-            // SysTray {}
-            // Cpu {}
-            // Ram {}
-            // PowerProfile {}
-            QuickInfoButton {
-                onInfoClicked: globalPos => {
-                    if (quickInfo.visible) {
-                        quickInfo.visible = false;
-                    } else {
-                        quickInfo.visible = true;
-                    }
-                }
-            }
-            Vpn {}
-            Capslock {}
-            Network {}
-            Volume {}
-            Brightness {}
-            Battery {}
-            PowermenuButton {}
         }
     }
 }

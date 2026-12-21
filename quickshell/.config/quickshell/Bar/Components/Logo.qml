@@ -2,7 +2,6 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
 import qs.Theme
 
 Text {
@@ -36,6 +35,8 @@ Text {
         pixelSize: 15
     }
 
+    signal launcherClicked
+
     // Process to read the distro ID from /etc/os-release on startup
     Process {
         id: distroProc
@@ -51,18 +52,11 @@ Text {
         }
     }
 
-    Process {
-        id: launcherProc
-        command: ["/home/alle/.config/rofi/scripts/main_menu.sh"]
-    }
-
     MouseArea {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
 
-        onClicked: mouse => {
-            launcherProc.running = true;
-        }
+        onClicked: root.launcherClicked()
     }
 }

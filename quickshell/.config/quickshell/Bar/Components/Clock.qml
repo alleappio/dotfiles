@@ -6,7 +6,7 @@ Text {
     id: root
     color: Theme.foreground
     renderType: Theme.textRenderType
-    anchors.centerIn: parent
+    // anchors.centerIn: parent
 
     signal clockClicked(var globalPos)
 
@@ -15,7 +15,7 @@ Text {
         pixelSize: 15
     }
 
-    text: Qt.formatDateTime(clock.date, "hh:mm")
+    text: Qt.formatDateTime(clock.date, "dd MMM hh:mm ")
 
     SystemClock {
         id: clock
