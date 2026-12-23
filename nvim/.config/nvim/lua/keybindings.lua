@@ -57,6 +57,12 @@ vim.keymap.set({ 'n', 't' }, '<leader>tt', terminal_emulator.toggle_split_termin
 vim.keymap.set({ 'n', 't' }, '<leader>tf', terminal_emulator.toggle_full_screen_terminal, { desc = 'Terminal: Open terminal fullscreen' })
 vim.keymap.set('t', '<esc><esc>', '<c-\\><c-n>', { desc = 'Terminal: Go into normal mode from terminal' })
 
+
+-- others
+
+-- subsitute under cursor
+vim.keymap.set("n", "<leader>s", [[:s/\<<C-r><C-w>\>//gI<Left><Left><Left>]])
+
 -- undotree
 vim.keymap.set('n', '<leader>u', '<cmd>Undotree<cr>', { desc = 'Undotree' })
 
@@ -66,14 +72,10 @@ vim.keymap.set('n', '<leader>r', '<cmd>restart<cr>', { desc = 'Restart neovim' }
 -- whitespaces
 vim.keymap.set('n', '<leader>w', MiniTrailspace.trim, { desc = 'trail whitespaces' })
 
--- others
-
--- Clear search highlights on <Esc>
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
-
--- clear multicursor
-vim.keymap.set('n', '<esc><esc>', function()
+-- Clear search highlights and multicursors on <Esc>
+vim.keymap.set('n', '<Esc><Esc>', function()
     local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
     vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+    vim.cmd('nohlsearch')
 end, {desc = 'clear multicursors'})
 

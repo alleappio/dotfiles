@@ -17,7 +17,7 @@ set $up k
 set $right l
 
 # Your preferred terminal emulator
-set $term kitty ~/.config/tmux/home.sh
+set $term kitty
 
 # Your preferred application launcher
 set $menu ~/.config/rofi/scripts/launcher.sh
